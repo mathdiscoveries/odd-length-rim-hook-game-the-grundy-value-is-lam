@@ -1,0 +1,23 @@
+name = "odd_length_rim_hook_game_the_grundy_value_is_lam"
+version = "0.1.0"
+defaultTargets = ["OddLengthRimHookGameTheGrundyValueIsLam", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OddLengthRimHookGameTheGrundyValueIsLam"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

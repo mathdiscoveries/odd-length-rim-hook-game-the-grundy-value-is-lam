@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula",
+    "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
+    "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

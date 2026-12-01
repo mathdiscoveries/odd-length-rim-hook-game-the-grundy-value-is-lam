@@ -1,0 +1,47 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight",
+  "description": "Lean 4 + Mathlib formalization (odd-length-rim-hook-game-the-grundy-value-is-lam; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "rim hook",
+    "Sprague-Grundy value",
+    "Welter's game",
+    "Young diagram",
+    "abacus"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1016/0097-3165(87)90073-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s10801-017-0799-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/gsm/146",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

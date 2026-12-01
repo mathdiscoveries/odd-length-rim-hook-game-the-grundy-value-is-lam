@@ -1,0 +1,101 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (t h : ℕ) => Odd h ∧ h ≤ t + 1 ∨ h = t"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex",
+      "type": "Set ℕ → ℕ → Prop",
+      "value": "fun (s : Set ℕ) (m : ℕ) => m ∉ s ∧ ∀ k < m, k ∈ s"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
+      "type": "ℕ → YoungDiagram → YoungDiagram → Prop",
+      "value": "fun (t : ℕ) (μ ν : YoungDiagram) =>\n  OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval μ ν ∧\n    OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength t (μ.cells \\ ν.cells).card"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition",
+      "type": "ℕ → YoungDiagram → Prop",
+      "value": "fun (t : ℕ) (μ : YoungDiagram) =>\n  ∀ (P N : YoungDiagram → Prop),\n    (∀ (κ : YoungDiagram), (∀ (ν : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsMove t κ ν → N ν) → P κ) →\n      (∀ (κ ν : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsMove t κ ν → P ν → N κ) → P μ"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+      "type": "YoungDiagram → YoungDiagram → Prop",
+      "value": "fun (μ ν : YoungDiagram) =>\n  ν < μ ∧\n    (SimpleGraph.induce (↑(μ.cells \\ ν.cells)) OddLengthRimHookGameTheGrundyValueIsLam.gridGraph).Connected ∧\n      OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo (μ.cells \\ ν.cells)",
+      "value_typed": "fun (μ ν : YoungDiagram) =>\n  ν < μ ∧\n    (SimpleGraph.induce (↑(μ.cells \\ ν.cells) : Set (ℕ × ℕ))\n          OddLengthRimHookGameTheGrundyValueIsLam.gridGraph).Connected ∧\n      OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo (μ.cells \\ ν.cells)"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction",
+      "type": "ℕ → (YoungDiagram → ℕ) → Prop",
+      "value": "fun (t : ℕ) (g : YoungDiagram → ℕ) =>\n  ∀ (μ : YoungDiagram),\n    OddLengthRimHookGameTheGrundyValueIsLam.IsMex\n      {n : ℕ | ∃ (ν : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsMove t μ ν ∧ g ν = n} (g μ)"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo",
+      "type": "Finset (ℕ × ℕ) → Prop",
+      "value": "fun (S : Finset (ℕ × ℕ)) => ∀ (i j : ℕ), ¬((i, j) ∈ S ∧ (i, j + 1) ∈ S ∧ (i + 1, j) ∈ S ∧ (i + 1, j + 1) ∈ S)"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph",
+      "type": "SimpleGraph (ℕ × ℕ)",
+      "value": "SimpleGraph.hasse ℕ □ SimpleGraph.hasse ℕ"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "type": "ℕ → YoungDiagram → ℕ",
+      "value": "fun (t : ℕ) (μ : YoungDiagram) => μ.card % 2 + 2 * (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ % 2)"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+      "type": "YoungDiagram → ℕ × ℕ → ℕ",
+      "value": "fun (μ : YoungDiagram) (c : ℕ × ℕ) =>\n  {d ∈ μ.cells | d.1 = c.1 ∧ c.2 ≤ d.2}.card + {d ∈ μ.cells | d.2 = c.2 ∧ c.1 < d.1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
+      "type": "ℕ → YoungDiagram → ℕ",
+      "value": "fun (t : ℕ) (μ : YoungDiagram) => {c ∈ μ.cells | t ∣ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ c}.card"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two",
+      "statement": "∀ (μ ν₁ ν₂ : YoungDiagram), μ.rowLens = [2, 2] → ν₁.rowLens = [2, 1] → ν₂.rowLens = [2] → OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (0, 0) = 3 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (0, 1) = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (1, 0) = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (1, 1) = 1 ∧ μ.card = 4 ∧ OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 μ = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition 2 μ ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₁ ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₂ ∧ ∀ (g : YoungDiagram → ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 g → g μ = 0 ∧ g ν₁ = 1 ∧ g ν₂ = 2",
+      "statement_sha256": "76beaf20f5289c44345dcdf600a01245a5ba2f02a9da93da787643d35dc484fc"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
+      "statement": "∀ (t : ℕ), 2 ≤ t → Even t → ∀ (μ : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition t μ ↔ Even μ.card ∧ Even (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ)",
+      "statement_sha256": "c9df7cfe654b5df6f623e053fb11ff7d564ea98c5310c24929c6015001943269"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula",
+      "statement": "∀ (t : ℕ), 2 ≤ t → Even t → ∀ (g : YoungDiagram → ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction t g ↔ g = OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula t",
+      "statement_sha256": "ee6ea763db90af272d4c6b6ba563cd394a433ec359415252172ac0869d45606a"
+    }
+  ]
+}

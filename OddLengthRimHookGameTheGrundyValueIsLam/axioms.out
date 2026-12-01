@@ -1,0 +1,12 @@
+'OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.example_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.hookLength_two_two_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.tWeight_two_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

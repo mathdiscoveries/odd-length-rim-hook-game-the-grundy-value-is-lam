@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
+  description: "Fix an even integer t >= 2. Two players alternately remove from a Young diagram λ a rim hook (edge-connected skew shape containing no 2x2 square) whose length is odd and at most t + 1, or equal to t; under normal play, a player with no move loses. Let |λ| be the number of cells of λ and let w_t(λ) count the cells of λ whose hook length is divisible by t. This Lean 4 + Mathlib formalization proves unconditionally for every even t >= 2 and every Young diagram λ that a function g satisfies the Sprague-Grundy mex recursion everywhere if and only if g(λ) = (|λ| mod 2) + 2(w_t(λ) mod 2) (so the Sprague-Grundy function exists, is unique, and takes values in {0, 1, 2, 3}), that λ is a second-player win (P-position) if and only if |λ| and w_t(λ) are both even, and the t = 2 worked example on (2, 2). https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "05A17", "05E10"]
+
+sources:
+  - title: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
+    type: paper
+    location: "https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper and verification archive. It states and proves the three compared results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "k-Welter—a generalization of Welter's game"
+    authors:
+      - "Joseph Kahane"
+      - "Aviezri S. Fraenkel"
+    id: "doi:10.1016/0097-3165(87)90073-2"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 46 (1987), 1-20"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read. Section 4, Theorem 3 (p. 6) solves bounded-jump k-Welter games for k = 2^m - 1; at t = 2 (k = 3) this coincides with the move set S_2 = {1, 2, 3}. For even t >= 4 the move sets S_t differ."
+  - title: "p-Saturations of Welter's game and the irreducible representations of symmetric groups"
+    authors:
+      - "Yuki Irie"
+    id: "doi:10.1007/s10801-017-0799-6"
+    type: paper
+    location: "Journal of Algebraic Combinatorics 48 (2018), 247-287"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read. Relates base-p digits of Welter's game and p-saturations to hook-length divisibility counts on Young diagrams."
+  - title: "Combinatorial Game Theory"
+    authors:
+      - "Aaron N. Siegel"
+    id: "doi:10.1090/gsm/146"
+    type: book
+    location: "Graduate Studies in Mathematics 146, American Mathematical Society (2013), Ch. IV, Sec. 1, pp. 179-181"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Chapter IV, Section 1 (Theorems IV.1.2-IV.1.3) gives the Sprague-Grundy mex characterization and normal-play P/N-position rules."
+  - title: "The Representation Theory of the Symmetric Group"
+    authors:
+      - "Gordon James"
+      - "Adalbert Kerber"
+    id: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981)"
+    type: book
+    location: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981), Ch. 2, Sec. 2.7, pp. 75-87"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 2.7 (Lemma 2.7.13 and Statement 2.7.40) develops the abacus bead-slide correspondence for rim hooks and t-weight, proved directly from grid definitions in Bridge.lean."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Covers all 2 of 2 main results and all 3 of 3 abstract claims unconditionally for every even t >= 2 and every Young diagram via Challenge.lean and Solution.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via OddLengthRimHookGameTheGrundyValueIsLam/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "OddLengthRimHookGameTheGrundyValueIsLam"
+  theorems:
+    - name: "isSpragueGrundyFunction_iff_eq_grundyFormula"
+      informal: "Theorem 1 (Value law). For every even t >= 2, a function g from Young diagrams to N satisfies the Sprague-Grundy mex recursion at every diagram if and only if g(lambda) = (|lambda| mod 2) + 2*(w_t(lambda) mod 2) everywhere."
+    - name: "isPPosition_iff"
+      informal: "Corollary 2 (Second-player wins). For every even t >= 2 and every Young diagram lambda, lambda is a normal-play P-position if and only if |lambda| is even and w_t(lambda) is even."
+    - name: "example_two_two"
+      informal: "Proposition 3 (Worked example at t = 2). The diagram (2, 2) has hook lengths 3, 2, 2, 1, size 4, 2-weight 2, is a P-position, has legal options (2, 1) and (2), and every Sprague-Grundy function assigns values 0, 1, 2 to (2, 2), (2, 1), and (2)."

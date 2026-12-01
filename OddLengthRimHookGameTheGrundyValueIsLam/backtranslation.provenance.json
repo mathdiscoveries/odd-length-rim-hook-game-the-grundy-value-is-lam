@@ -1,0 +1,16 @@
+{
+  "packet_sha256": "c8c00086fdebf984430b9e040b8ae31ccd6302a1aa36155d539acbbf4d8fa757",
+  "backtranslation_sha256": "ca53eaa3caf3f372dcae6528dd34af068c9278707adced8f9cbc35b86166f458",
+  "family": "google",
+  "model": "gemini-4-neon-xhigh",
+  "effort": "xhigh",
+  "session_id": "5fb0d133-fca4-4490-9471-b4bc16ce1b4f",
+  "started": "2026-12-01T06:11:08-0700",
+  "finished": "2026-12-01T06:15:42-0700",
+  "exit": 0,
+  "blindness_violations": 0,
+  "counts": {
+    "theorems": 3,
+    "definitions": 11
+  }
+}

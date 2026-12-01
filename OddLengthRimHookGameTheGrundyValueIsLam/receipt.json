@@ -1,0 +1,1487 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "OddLengthRimHookGameTheGrundyValueIsLam/Verify.lean",
+  "declarations_verified": 6,
+  "axioms_stdout_sha256": "411b7f8b33a36db4aac5d2be5466a966288e8c15b2fbb9a8958261bf43cbf762",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 3,
+    "exact_lean_claims": 3,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 3,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "3 of 3 claims exact in Lean",
+    "auditors_count": 2,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "6e39d3bf7e52ddcb781e168f69cd4cba2df0ba305f67c4a66b075858f3d2b9fb",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": "∀ (t : Nat),   instLENat.le 2 t →     Even t →       ∀ (g : YoungDiagram → Nat),         Iff (OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction t g)           (Eq g (OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula t))",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": "∀ (t : Nat),   instLENat.le 2 t →     Even t →       ∀ (μ : YoungDiagram),         Iff (OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition t μ)           (And (Even μ.card) (Even (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ)))",
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": "∀ (μ ν₁ ν₂ : YoungDiagram),   Eq μ.rowLens (List.cons 2 (List.cons 2 List.nil)) →     Eq ν₁.rowLens (List.cons 2 (List.cons 1 List.nil)) →       Eq ν₂.rowLens (List.cons 2 List.nil) →         And (Eq (OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ { fst := 0, snd := 0 }) 3)           (And (Eq (OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ { fst := 0, snd := 1 }) 2)             (And (Eq (OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ { fst := 1, snd := 0 }) 2)               (And (Eq (OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ { fst := 1, snd := 1 }) 1)                 (And (Eq μ.card 4)                   (And (Eq (OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 μ) 2)                     (And (OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition 2 μ)                       (And (OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₁)                         (And (OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₂)                           (∀ (g : YoungDiagram → Nat),                             OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 g →                               And (Eq (g μ) 0) (And (Eq (g ν₁) 1) (Eq (g ν₂) 2)))))))))))",
+      "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_two_two_corner": "Eq   (OddLengthRimHookGameTheGrundyValueIsLam.hookLength     (YoungDiagram.ofRowLens (List.cons 2 (List.cons 2 List.nil))       OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two_one._proof_1)     { fst := 0, snd := 0 })   3",
+      "OddLengthRimHookGameTheGrundyValueIsLam.tWeight_two_two_two": "Eq   (OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2     (YoungDiagram.ofRowLens (List.cons 2 (List.cons 2 List.nil))       OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two_one._proof_1))   2",
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_two": "Eq   (OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula 2     (YoungDiagram.ofRowLens (List.cons 2 (List.cons 2 List.nil))       OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two_one._proof_1))   0"
+    },
+    "trusted_definition_surface": [
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsMex (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsMove (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.hookLength (OddLengthRimHookGameTheGrundyValueIsLam.Defs)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two_one._proof_1 (OddLengthRimHookGameTheGrundyValueIsLam.Basic)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.tWeight (OddLengthRimHookGameTheGrundyValueIsLam.Defs)"
+    ],
+    "custom_definition_count": 12,
+    "spec_comparator_checked": 14,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": "∀ (t : ℕ), 2 ≤ t → Even t → ∀ (g : YoungDiagram → ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction t g ↔ g = OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula t",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": "∀ (t : ℕ), 2 ≤ t → Even t → ∀ (μ : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition t μ ↔ Even μ.card ∧ Even (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ)",
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": "∀ (μ ν₁ ν₂ : YoungDiagram), μ.rowLens = [2, 2] → ν₁.rowLens = [2, 1] → ν₂.rowLens = [2] → OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (0, 0) = 3 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (0, 1) = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (1, 0) = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.hookLength μ (1, 1) = 1 ∧ μ.card = 4 ∧ OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 μ = 2 ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition 2 μ ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₁ ∧ OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₂ ∧ ∀ (g : YoungDiagram → ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 g → g μ = 0 ∧ g ν₁ = 1 ∧ g ν₂ = 2"
+    },
+    "statement_sha256": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": "ee6ea763db90af272d4c6b6ba563cd394a433ec359415252172ac0869d45606a",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": "c9df7cfe654b5df6f623e053fb11ff7d564ea98c5310c24929c6015001943269",
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": "76beaf20f5289c44345dcdf600a01245a5ba2f02a9da93da787643d35dc484fc"
+    },
+    "binders": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": 4,
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": 4,
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": 6
+    },
+    "nonvacuity": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": "∃ (t : ℕ) (_ : 2 ≤ t) (_ : Even t) (g : YoungDiagram → ℕ), True",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": "∃ (t : ℕ) (_ : 2 ≤ t) (_ : Even t) (μ : YoungDiagram), True",
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": "∃ (μ : YoungDiagram) (ν₁ : YoungDiagram) (ν₂ : YoungDiagram) (_ : μ.rowLens = [2, 2]) (_ : ν₁.rowLens = [2, 1]) (_ : ν₂.rowLens = [2]), True"
+    },
+    "witnesses": {
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two": [
+        "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous"
+      ],
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff": [
+        "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous"
+      ],
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula": [
+        "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous"
+      ]
+    },
+    "surface": [
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
+      "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+      "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo",
+      "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsMex",
+      "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_of_forall_isMex",
+        "statement": "∀ (t : ℕ) (g : YoungDiagram → ℕ), (∀ (μ : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsMex {n : ℕ | ∃ (ν : YoungDiagram), OddLengthRimHookGameTheGrundyValueIsLam.IsMove t μ ν ∧ g ν = n} (g μ)) → OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction t g"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_two_four",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 2 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMove"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isMove_bot",
+        "statement": "∀ (t : ℕ) (ν : YoungDiagram), ¬OddLengthRimHookGameTheGrundyValueIsLam.IsMove t ⊥ ν"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_two_iff",
+        "statement": "∀ (h : ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 2 h ↔ h = 1 ∨ h = 2 ∨ h = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.sanity_tWeight_two_two_two",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_values",
+        "statement": "∀ (g : YoungDiagram → ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 g → g ⊥ = 0 ∧ g (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula 2 (YoungDiagram.ofRowLens [2] OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1) ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph_adj_down",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph.Adj (0, 0) (1, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous",
+        "statement": "∃ (t : ℕ) (_ : 2 ≤ t) (_ : Even t) (_μ : YoungDiagram), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph_adj_right",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph.Adj (0, 0) (0, 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_noTwoByTwo_square",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo {(0, 0), (0, 1), (1, 0), (1, 1)}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_gridGraph_adj_diagonal",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.gridGraph.Adj (0, 1) (1, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight_two_two_two_ne_zero",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isRimHookRemoval_square",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous",
+        "statement": "∃ (μ : YoungDiagram) (ν₁ : YoungDiagram) (ν₂ : YoungDiagram) (_ : μ.rowLens = [2, 2]) (_ : ν₁.rowLens = [2, 1]) (_ : ν₂.rowLens = [2]), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula 2 (YoungDiagram.ofRowLens [2, 1] OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one._proof_1) = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength.eq_1",
+        "statement": "∀ (t h : ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength t h = (Odd h ∧ h ≤ t + 1 ∨ h = t)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMex"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isMex_empty",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex ∅ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsNPosition",
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isNPosition_one",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsNPosition 2 (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+          "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_three_one_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_three_one_corner",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength (YoungDiagram.ofRowLens [3, 1] OddLengthRimHookGameTheGrundyValueIsLam.hookLength_three_one_corner._proof_1) (0, 0) = 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMex"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isMex_mem",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsMex {0, 1, 2} 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous",
+        "statement": "∃ (t : ℕ) (_ : 2 ≤ t) (_ : Even t) (_g : YoungDiagram → ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsNPosition"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isNPosition_bot",
+        "statement": "∀ (t : ℕ), ¬OddLengthRimHookGameTheGrundyValueIsLam.IsNPosition t ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_four_two",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 4 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMex"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isMex_zero_one",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex {0, 1} 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) (0, 0) = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_gridGraph_adj_gap",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.gridGraph.Adj (0, 0) (0, 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_four_zero",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 4 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one._proof_1",
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isRimHookRemoval_disconnected",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval (YoungDiagram.ofRowLens [2, 1] OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one._proof_1) (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_bot",
+        "statement": "∀ (t : ℕ), OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition t ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition",
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isPPosition_one",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition 2 (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isSpragueGrundyFunction_zero",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 fun (x : YoungDiagram) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_two_three",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 2 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMex"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isMex_gap",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsMex {1} 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_two_two_corner_ne_two",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) (0, 0) ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.not_isMove_four_domino",
+        "statement": "¬OddLengthRimHookGameTheGrundyValueIsLam.IsMove 4 (YoungDiagram.ofRowLens [2] OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1) ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_four_four",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 4 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_ne_zero",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula 2 (YoungDiagram.ofRowLens [2] OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two._proof_1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.noTwoByTwo_domino",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo {(0, 0), (0, 1)}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+          "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.sanity_grundyFormula_two_two_two",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula 2 (YoungDiagram.ofRowLens [2, 2] OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner._proof_1) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
+          "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1"
+        ],
+        "name": "OddLengthRimHookGameTheGrundyValueIsLam.isMove_one_bot",
+        "statement": "OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 (YoungDiagram.ofRowLens [1] OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot._proof_1) ⊥"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "c8c00086fdebf984430b9e040b8ae31ccd6302a1aa36155d539acbbf4d8fa757"
+  },
+  "target": "OddLengthRimHookGameTheGrundyValueIsLam",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "OddLengthRimHookGameTheGrundyValueIsLam/Sanity.lean",
+  "source_doc": "/work/build/odd-length-rim-hook-game-the-grundy-value-is-lam/lean/sources/report.md",
+  "source_files": 8,
+  "sources_sha256": "09095c3b30af812c03fcb0f8f771bc1085f6b5fb60506b8a099933e1f6626ad6",
+  "per_file_sha256": {
+    "OddLengthRimHookGameTheGrundyValueIsLam.lean": "9f4468c791dfc8650fac4fe8dcba9fcd8b97ef4c95fde308751388435342569a",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Abacus.lean": "75ccde5d9a60f50f8f85d97e790f6a7cc65be78503776abea1b3ba006a007d3d",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Basic.lean": "d6d7474cee081bed69e16c117a00a17eafd9411ff1da9d057d53da3ccbe28133",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Bead.lean": "ce737a88fbb2b4c8864eb0ef9e1f79310c5646120ada7ae6a65b93a0181e7c9f",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Bridge.lean": "0421d3daf92a850f78de99d550bd47bdcdd6e1463ed9aa599315752cf76201f0",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Defs.lean": "ee3370160a222f41f599b1f539031d4c8288c0a2d6e41454ecbf1235cd3de9e3",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Sanity.lean": "28f6f9f1a1fce83440884ad62b8e46fa77520db990519d1a4ce7312315aeb036",
+    "OddLengthRimHookGameTheGrundyValueIsLam/Verify.lean": "e0b3e271932370f3e89dcb56279a9de22bf6e2d40d08d0fd1a700ac477212cf1"
+  },
+  "per_file_code_signatures": {
+    "OddLengthRimHookGameTheGrundyValueIsLam.lean": {
+      "code_sha256": "20261f5d8a2820424b49597c7b9d45c05d734ecc59d81e9ca6b1c350a224a232",
+      "code_lines": 2,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Abacus.lean": {
+      "code_sha256": "978559570b12c734072e9fb06e0cb2831f8fb96adea692cc411a41c2cee91559",
+      "code_lines": 707,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "mod_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "mod_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "mod_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Basic.lean": {
+      "code_sha256": "2ccb46e27c750a70e353e6e101bbbb5b08b6325102994de4cfa27c779e08c0a4",
+      "code_lines": 354,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "mod_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "mod_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Bead.lean": {
+      "code_sha256": "0aca91315cf7232cabd8a96022960b1634efca7757512d571d94bf9b76fc39b2",
+      "code_lines": 18,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Bridge.lean": {
+      "code_sha256": "34b4909fb44cbfa806c70655c0d1442161264ac63bcbb3268b67d4612c9333a5",
+      "code_lines": 529,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Defs.lean": {
+      "code_sha256": "ebb492b20c5cc83211cfacbcd1ccb13c921d18ea7845e2b0419b683343fecf47",
+      "code_lines": 43,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Sanity.lean": {
+      "code_sha256": "c99af25a054d74c755b3f125cd2f6e19ccc60500ed569f977800835c789fbea8",
+      "code_lines": 220,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "mod_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "mod_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OddLengthRimHookGameTheGrundyValueIsLam/Verify.lean": {
+      "code_sha256": "54b34cd6ca4809e1dc5d08b2e99ad281cf7dcc09012725349f511a9b48b7df3a",
+      "code_lines": 8,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "fdaa1d717de52d2a566764718893a59425fcdb1dab760131fe464600d4f2317a",
+    "lakefile.toml": "98d760c64b627cc2853e483902bed901dcaae2d07b4f53e9fb781713c6db77e4"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous",
+      "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous",
+      "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph_adj_right",
+      "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph_adj_down",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_gridGraph_adj_diagonal",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_gridGraph_adj_gap",
+      "OddLengthRimHookGameTheGrundyValueIsLam.noTwoByTwo_domino",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_noTwoByTwo_square",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_two_three",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_four_four",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_two_iff",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_two_four",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_four_two",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isAllowedLength_four_zero",
+      "OddLengthRimHookGameTheGrundyValueIsLam.sanity_hookLength_two_two_corner",
+      "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_three_one_corner",
+      "OddLengthRimHookGameTheGrundyValueIsLam.hookLength_two_two_corner_ne_two",
+      "OddLengthRimHookGameTheGrundyValueIsLam.sanity_tWeight_two_two_two",
+      "OddLengthRimHookGameTheGrundyValueIsLam.tWeight_two_two_two_ne_zero",
+      "OddLengthRimHookGameTheGrundyValueIsLam.sanity_grundyFormula_two_two_two",
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_one",
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two",
+      "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_ne_zero",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isMex_zero_one",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isMex_empty",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isMex_mem",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isMex_gap",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isRimHookRemoval_one_bot",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isRimHookRemoval_square",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isRimHookRemoval_disconnected",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isMove_one_bot",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isMove_four_domino",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isMove_bot",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_bot",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isNPosition_bot",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isNPosition_one",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isPPosition_one",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_of_forall_isMex",
+      "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_values",
+      "OddLengthRimHookGameTheGrundyValueIsLam.not_isSpragueGrundyFunction_zero"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 20,
+    "negative_tests": 18,
+    "errors": []
+  },
+  "blind_spec": null
+}
