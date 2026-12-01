@@ -18,12 +18,12 @@ sources:
   - title: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
+    id: "https://doi.org/10.5281/zenodo.24732087"
     type: paper
-    location: "https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
+    location: "https://doi.org/10.5281/zenodo.24732087"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion paper and verification archive. It states and proves the three compared results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion paper and verification archive. It states and proves the three compared results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam."
   - title: "k-Welter—a generalization of Welter's game"
     authors:
       - "Joseph Kahane"
