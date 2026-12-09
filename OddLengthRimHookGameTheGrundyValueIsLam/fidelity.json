@@ -1,159 +1,100 @@
 {
   "schema_version": 2,
-  "kind": "ourotrix-fidelity",
   "target": "OddLengthRimHookGameTheGrundyValueIsLam",
   "spec_module": "Challenge",
-  "spec_path": "Challenge.lean",
   "spec_sha256": "0edb59485be158d3108ea7903c7e35708f1a9d863130f4e14ff3166aef128c7c",
-  "sanity_path": "OddLengthRimHookGameTheGrundyValueIsLam/Sanity.lean",
-  "sanity_sha256": "28f6f9f1a1fce83440884ad62b8e46fa77520db990519d1a4ce7312315aeb036",
-  "packet_path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity-packet.json",
-  "packet_sha256": "c8c00086fdebf984430b9e040b8ae31ccd6302a1aa36155d539acbbf4d8fa757",
-  "first_reading_sha256": "e356d9167b2aa0c770b5457abad028765c88382fec5bdf68fc1eb6c66a152a67",
-  "sources_sha256": "09095c3b30af812c03fcb0f8f771bc1085f6b5fb60506b8a099933e1f6626ad6",
-  "spec_author": {
-    "model": "claude-opus-5-5",
-    "family": "anthropic",
-    "role": "lean-spec",
-    "written_at": "2026-11-27T03:07:33Z",
-    "note": "Original Stage-3 Spec.lean authored by claude-opus-5-5 (anthropic); definitions and theorem statements preserved verbatim in Challenge.lean for Palomar Comparator packaging on 2026-12-01."
-  },
-  "statement_source": {
-    "path": "sources/report.md",
-    "sha256": "e69a820251eb11c51771fed3e2220de5e5065fdf0145faae402f14ad5a046294",
-    "section": "1. Statement",
-    "charter_sha256": "a01b1f9c996b8d8da801a7e72443b054fc3b9a19ce05d9ddacea2a5d85125b81"
-  },
-  "claims": [
-    {
-      "id": "C1",
-      "claim_id": "C1",
-      "role": "main_conclusion",
-      "is_main": true,
-      "informal_statement": "**Theorem 1 (main).** For every even `t >= 2`, a function `g` from partitions to `ℕ` satisfies the\nSprague–Grundy recursion `g(lam) = mex { g(nu) : lam -> nu a legal move }` for every `lam` if and only\nif `g(lam) = (|lam| mod 2) + 2 (w_t(lam) mod 2)` for every `lam`. In particular the Sprague–Grundy\nfunction exists, is unique, and equals this formula; its values lie in `{0, 1, 2, 3}`.",
-      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula",
-      "lean_statement_sha256": "ee6ea763db90af272d4c6b6ba563cd394a433ec359415252172ac0869d45606a",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous",
-      "spec_author_encoding_note": "The Sprague-Grundy function is characterised by the mex recursion over legal moves (IsSpragueGrundyFunction). The iff states both that the formula satisfies the recursion and that any function satisfying it equals the formula, i.e. the SG function exists, is unique, and is the formula.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "auditor_note": "Theorem 1 of source section 1, exact. Hypotheses 2 <= t and Even t equal 'even t >= 2'; IsMove encodes rim-hook removal (nu < mu, edge-connected, 2x2-free skew shape) with length in {h odd, h <= t+1} union {t}, matching S_t; IsMex is the standard mex on N; the biconditional over all g : YoungDiagram -> N carries existence (<-) and uniqueness (->); values in {0,1,2,3} follow from the trusted definition. Footgun % 2 benign. Confirmed independently by both locked Google (816 checks, |mu| <= 12) and Anthropic (3,660 checks, |mu| <= 16) audits with 0 mismatches."
-    },
-    {
-      "id": "C2",
-      "claim_id": "C2",
-      "role": "main_claim",
-      "is_main": true,
-      "informal_statement": "**Corollary 2 (second-player wins).** For every even `t >= 2`, `lam` is a P-position (the player to\nmove loses) if and only if `|lam|` is even and `w_t(lam)` is even.",
-      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
-      "lean_statement_sha256": "c9df7cfe654b5df6f623e053fb11ff7d564ea98c5310c24929c6015001943269",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous",
-      "spec_author_encoding_note": "Second-player wins are the inductive normal-play P-positions (IsPPosition, mutual with IsNPosition); stated independently of the Grundy function.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "auditor_note": "Corollary 2 of source section 1, exact. IsPPosition is the P-component of the least pair closed under the normal-play rules, matching source section 5; since IsMove strictly decreases card, well-founded induction makes the least fixed point unique and equal to standard normal-play P-positions. RHS Even mu.card and Even (tWeight t mu) matches the informal condition verbatim without %. Both sides verified true at bot and false at (1) in Sanity.lean."
-    },
-    {
-      "id": "C3",
-      "claim_id": "C3",
-      "role": "worked_example",
-      "is_main": false,
-      "informal_statement": "**Example 3 (`t = 2`, `S_2 = {1, 2, 3}`).** `(2, 2)` has hook lengths `3, 2, 2, 1`, so `|lam| = 4`,\n`w_2 = 2`; it is a P-position, `(2, 1)` and `(2)` are options of it, and the Sprague–Grundy values of\n`(2, 2)`, `(2, 1)`, `(2)` are `0, 1, 2`.",
-      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two",
-      "lean_statement_sha256": "76beaf20f5289c44345dcdf600a01245a5ba2f02a9da93da787643d35dc484fc",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous",
-      "spec_author_encoding_note": "Diagrams are pinned by rowLens. The Grundy values G are stated for every function satisfying the SG recursion at t=2, so the example does not depend on the main theorem's formula.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "auditor_note": "Example 3 of source section 1, exact. rowLens hypotheses fix (2,2), (2,1), (2) uniquely (witnessed non-vacuous in Sanity.lean); conjuncts give hooks 3,2,2,1 per cell, card 4, w_2 = 2, P-position, both options as legal t = 2 moves (the domino move uses the h = t disjunct), and g-values 0,1,2 for every Sprague-Grundy function (existence and uniqueness supplied by C1)."
-    }
-  ],
-  "definitions": [
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph",
-      "informal": "edge adjacency of cells in the square grid (Mathlib hasse ℕ box product hasse ℕ)"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo",
-      "informal": "a cell set containing no 2x2 square"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
-      "informal": "nu is mu with a rim hook (border strip) removed: proper sub-diagram, connected skew shape, no 2x2 square"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength",
-      "informal": "length odd and at most t+1, or exactly t"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
-      "informal": "one legal move: remove a rim hook of allowed length"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
-      "informal": "hook length of a cell (arm + leg + 1), counted from cells"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
-      "informal": "w: number of cells whose hook length is divisible by t"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
-      "informal": "(|lam| mod 2) + 2*(w mod 2)"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex",
-      "informal": "m is the minimum excludant of a set of naturals"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction",
-      "informal": "g(mu) = mex of g over the options of mu, for every mu"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition",
-      "informal": "second-player win (player to move loses) under normal play; least closed pair (P, N), written as the intersection of all closed pairs"
-    },
-    {
-      "lean": "OddLengthRimHookGameTheGrundyValueIsLam.IsNPosition",
-      "informal": "first-player win under normal play; N-part of the same least closed pair"
-    }
-  ],
+  "sources_sha256": "399f716959967d830b2a3fa5348e23ce9c262cccfec26a8f23a6c29e5bcd2cc4",
+  "external_hypotheses": [],
+  "open_problems": [],
   "footgun_signoffs": [
     {
-      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
       "kind": "modulo_operator",
-      "signed_off_by": "blind",
-      "justification": "Benign. HMod.hMod at Nat with the literal positive divisor 2 in both uses, so n % 0 cannot arise and signed-remainder conventions do not apply; explicit parentheses in 2 * (tWeight t μ % 2) preserve the high bit (confirmed by grundyFormula_two_two and grundyFormula_two_two_ne_zero in Sanity.lean). Basic.lean proves grundyFormula_mod_two and grundyFormula_div_two, pinning the exact two-bit formula with codomain {0, 1, 2, 3}. Signed off independently by both Google (gemini-4-neon-xhigh) and Anthropic (claude-opus-5-5) blind auditors."
+      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "justification": "Both remainders act on natural cardinalities with positive literal divisor 2. Multiplication by 2 follows the weight remainder, and the sum has no further reduction.",
+      "disposition": "intentional"
     }
   ],
-  "auditors": [
+  "definitions_audited": [
     {
-      "seat": "lean-auditor",
-      "role": "lean-auditor",
-      "model": "gemini-4-neon-xhigh",
-      "family": "google",
-      "effort": "xhigh",
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "reviewed_on": "2026-12-01",
-      "reviewed_sources_sha256": "09095c3b30af812c03fcb0f8f771bc1085f6b5fb60506b8a099933e1f6626ad6",
-      "packet_sha256": "c8c00086fdebf984430b9e040b8ae31ccd6302a1aa36155d539acbbf4d8fa757",
-      "backtranslation_sha256": "ca53eaa3caf3f372dcae6528dd34af068c9278707adced8f9cbc35b86166f458"
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength",
+      "fidelity": "exact"
     },
     {
-      "seat": "lean-auditor-blind",
-      "role": "lean-auditor",
-      "model": "claude-opus-5-5",
-      "family": "anthropic",
-      "effort": "xhigh",
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "reviewed_on": "2026-12-01",
-      "reviewed_sources_sha256": "09095c3b30af812c03fcb0f8f771bc1085f6b5fb60506b8a099933e1f6626ad6",
-      "packet_sha256": "c8c00086fdebf984430b9e040b8ae31ccd6302a1aa36155d539acbbf4d8fa757",
-      "first_reading_sha256": "e356d9167b2aa0c770b5457abad028765c88382fec5bdf68fc1eb6c66a152a67",
-      "backtranslation_sha256": "ca53eaa3caf3f372dcae6528dd34af068c9278707adced8f9cbc35b86166f458"
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
+      "fidelity": "exact"
+    },
+    {
+      "name": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
+      "fidelity": "exact"
     }
   ],
-  "verdict": "PASS"
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "**Theorem 1 (main).** For every even `t >= 2`, a function `g` from partitions to `ℕ` satisfies the\nSprague–Grundy recursion `g(lam) = mex { g(nu) : lam -> nu a legal move }` for every `lam` if and only\nif `g(lam) = (|lam| mod 2) + 2 (w_t(lam) mod 2)` for every `lam`. In particular the Sprague–Grundy\nfunction exists, is unique, and equals this formula; its values lie in `{0, 1, 2, 3}`.",
+      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "ee6ea763db90af272d4c6b6ba563cd394a433ec359415252172ac0869d45606a",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "**Corollary 2 (second-player wins).** For every even `t >= 2`, `lam` is a P-position (the player to\nmove loses) if and only if `|lam|` is even and `w_t(lam)` is even.",
+      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "c9df7cfe654b5df6f623e053fb11ff7d564ea98c5310c24929c6015001943269",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "**Example 3 (`t = 2`, `S_2 = {1, 2, 3}`).** `(2, 2)` has hook lengths `3, 2, 2, 1`, so `|lam| = 4`,\n`w_2 = 2`; it is a P-position, `(2, 1)` and `(2)` are options of it, and the Sprague–Grundy values of\n`(2, 2)`, `(2, 1)`, `(2)` are `0, 1, 2`.",
+      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "76beaf20f5289c44345dcdf600a01245a5ba2f02a9da93da787643d35dc484fc",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous"
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
 }

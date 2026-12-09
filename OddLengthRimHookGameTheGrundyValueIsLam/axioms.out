@@ -10,3 +10,153 @@
 'OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_two_two_two' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.bd_iff_of_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.bd_iff_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.bd_or_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.card_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.card_eq_sum_runner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.chg_add_mul' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.chg_le_of_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.chg_natCast' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.cnt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.dvd_sub_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.exists_flip_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.exists_pres_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.exists_tmove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.invW_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.ivt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.level_mul' depends on axioms: [propext]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.lt_zero_iff_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.mem_gapPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.natAbs_le_of_mul' depends on axioms: [propext]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.natMod_eq_toNat' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.not_bd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.not_dvd_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.phi_link' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.samePairs_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.sum_id_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.sum_mod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.toNat_mod' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_add_samePairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_eq_sum_runnerPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_move_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_move_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bead.wt_move_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.beta_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.beta_struct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.card_eq_sum_rowLen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.card_sdiff_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.colLen_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.exists_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.forall_of_induce_connected' depends on axioms: [propext, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.grid_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.hookLength_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.induce_connected_of_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.injOn_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.lt_colLen_of_rowLen_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.mem_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.mem_coe_sdiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.mem_gapPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.mem_sdiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.ofAnti_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.rowLen_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.rowLen_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.rowLen_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.rowLen_ofAnti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.Bridge.sum_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.IsMex.unique' does not depend on any axioms
+'OddLengthRimHookGameTheGrundyValueIsLam.card_add_eq_sum_beta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.card_add_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.card_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.card_lt_of_isMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.colLen_le_beadCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.colLen_zero_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.eq_ofRowLens_of_rowLens_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.eq_of_isSpragueGrundyFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.exists_isMove_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.exists_isMove_of_bead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.exists_isMove_pres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.exists_isMove_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.exists_isRimHookRemoval_of_bead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_mod_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_ne_of_isMove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isBeadMove_of_isRimHookRemoval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isMove_two_two_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isNPosition_iff_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_and_isNPosition_unfold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_forall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_grundyFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OddLengthRimHookGameTheGrundyValueIsLam.tWeight_eq_wt' depends on axioms: [propext, Classical.choice, Quot.sound]

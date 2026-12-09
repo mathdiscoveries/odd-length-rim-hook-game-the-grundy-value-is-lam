@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity-packet.json",
+      "source_sha256": "405cd9b433bcd8be8260fd8bbefd5b2998a79662e3a26392730070b5123471b0",
+      "source_lines": 101,
+      "reader_sha256": "a34ff3b22e89d73ccc6e76ef7cd61f2403eaf360ba075df0c1747d027a0b3884",
+      "reader_lines": 101,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity.json",
+      "source_sha256": "5927bbaf9252a3aa5587001cc9f23ef558004c23c48e265a09002648ed1b03de",
+      "source_lines": 145,
+      "reader_sha256": "4b9b66058460f4d326d3bda9cc270d12b734d9920aefbad02ac8ab6d9c3584ee",
+      "reader_lines": 100,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OddLengthRimHookGameTheGrundyValueIsLam/receipt.json",
+      "source_sha256": "3ef5ff643bc7099165be166cc8d35e8a61cfe1541eafc465aecd4cee7034cf73",
+      "source_lines": 1607,
+      "reader_sha256": "e85dac47b8c2c43df0bf5df9296b58e52f155996c327f8148a08cf6470d038b8",
+      "reader_lines": 1587,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "111011a91eaa5ec6f0d12855cfdfcc1f8ebc785694152db9c12332c66f250366",
+      "source_lines": 25,
+      "reader_sha256": "dd994a612643a37ffe68f8736dbd717bf8dcd48f739ec8cd6b4dcdaafeea2882",
+      "reader_lines": 27,
+      "summary": "reader checksum note added"
+    }
+  ]
+}
