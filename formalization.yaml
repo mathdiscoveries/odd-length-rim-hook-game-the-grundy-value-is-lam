@@ -66,7 +66,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Covers all 2 of 2 main results and all 3 of 3 abstract claims unconditionally for every even t >= 2 and every Young diagram via Challenge.lean and Solution.lean."
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Covers all 2 of 2 main results unconditionally for every even t >= 2 and every Young diagram, and with the worked example at t = 2 all 3 of 3 abstract claims, via Challenge.lean and Solution.lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
