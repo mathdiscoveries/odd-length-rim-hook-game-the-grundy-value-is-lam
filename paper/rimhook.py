@@ -8,7 +8,8 @@ cell), never from the bead model the proof uses, so the replay checks the
 proof's reduction instead of assuming it. Integers only.
 
 Imported by compute.py and by the figure scripts; it prints nothing and
-holds no number the paper prints.
+sets the replay bound SIZE_CAP used in the paper. The result counts are
+computed.
 """
 
 # Standard Library

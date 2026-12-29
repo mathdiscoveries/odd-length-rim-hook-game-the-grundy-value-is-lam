@@ -1,4 +1,4 @@
-"""Hermetic exact computation script for odd-length rim-hook game (Draft 4).
+"""Hermetic exact computation script for odd-length rim-hook game (Draft 5).
 
 Runs isolated inside the hermetic compute sandbox with rimhook.py declared in
 [compute] inputs, verifying every numeric table entry, worked example,
