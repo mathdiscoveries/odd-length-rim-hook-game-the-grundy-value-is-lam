@@ -6,7 +6,7 @@
     }
   ],
   "title": "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight",
-  "description": "Lean 4 + Mathlib formalization (odd-length-rim-hook-game-the-grundy-value-is-lam; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (odd-length-rim-hook-game-the-grundy-value-is-lam; the proof library and Solution.lean have zero sorry, zero native_decide and standard axioms only; Challenge.lean holds the comparator statements). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
