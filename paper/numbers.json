@@ -2270,7 +2270,7 @@
     "vmap_ex_n": {
       "auxiliary": false,
       "key": "vmap_ex_n",
-      "note": "Row coordinate |lam| = 4 in Figure 2 example",
+      "note": "Column coordinate |lam| = 4 in Figure 2 example",
       "ratio": null,
       "raw": "4",
       "tex": "4",
@@ -2279,7 +2279,7 @@
     "vmap_ex_w": {
       "auxiliary": false,
       "key": "vmap_ex_w",
-      "note": "Column coordinate w_4 = 1 in Figure 2 example",
+      "note": "Row coordinate w_4 = 1 in Figure 2 example",
       "ratio": null,
       "raw": "1",
       "tex": "1",

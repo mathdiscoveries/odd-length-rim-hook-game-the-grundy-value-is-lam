@@ -1,4 +1,4 @@
-"""Hermetic exact computation script for odd-length rim-hook game (Draft 5).
+"""Hermetic exact computation script for odd-length rim-hook game (Draft 7).
 
 Runs isolated inside the hermetic compute sandbox with rimhook.py declared in
 [compute] inputs, verifying every numeric table entry, worked example,
@@ -154,8 +154,8 @@ def main() -> None:
     cell_4_1_vals = {gmap_4[lam] for lam in cell_4_1}
     e.check('vmap_cell_4_1', len(cell_4_1) == 4 and cell_4_1_vals == {2})
     e.emit('vmap_t', vmap_t, note='Parameter t = 4 in Figure 2')
-    e.emit('vmap_ex_n', vmap_ex_n, note='Row coordinate |lam| = 4 in Figure 2 example')
-    e.emit('vmap_ex_w', vmap_ex_w, note='Column coordinate w_4 = 1 in Figure 2 example')
+    e.emit('vmap_ex_n', vmap_ex_n, note='Column coordinate |lam| = 4 in Figure 2 example')
+    e.emit('vmap_ex_w', vmap_ex_w, note='Row coordinate w_4 = 1 in Figure 2 example')
     e.emit('vmap_4_1_val', next(iter(cell_4_1_vals)), note='Shared Grundy value at |lam|=4, w_4=1')
     e.emit('vmap_4_1_cnt', len(cell_4_1), note='Number of partitions at |lam|=4, w_4=1')
 
