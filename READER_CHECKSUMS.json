@@ -1,7 +1,15 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "ecfa1da524bf6331ebb6eeb57bb6acbfb6015d5a929f92815c6a9b389d20e91f",
+      "source_lines": 52,
+      "reader_sha256": "b8500f47e42f3bd2a51db78d1daebb90480f7e0b4667df9651eb7d5474d532e8",
+      "reader_lines": 67,
+      "summary": "standalone reader metadata export"
+    },
     {
       "path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity-packet.json",
       "source_sha256": "405cd9b433bcd8be8260fd8bbefd5b2998a79662e3a26392730070b5123471b0",
@@ -28,18 +36,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "111011a91eaa5ec6f0d12855cfdfcc1f8ebc785694152db9c12332c66f250366",
-      "source_lines": 25,
-      "reader_sha256": "ff9781f7df33c0404a0b76c2fda7afd16502a42bc454fa7cc39eddd0ceb50710",
-      "reader_lines": 27,
+      "source_sha256": "86b40471a006ec19a225f0e9f1acc8e71b20f660e77122bcde6c138ad3373496",
+      "source_lines": 33,
+      "reader_sha256": "155ddd6cbf6dad33a779edfa6bba071b0b7398315cd142508e115f23d6e6c18a",
+      "reader_lines": 35,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "097509d75b911a41604b3660f41a63d4245b862b13ba647e5e75960023573333",
-      "source_lines": 107,
-      "reader_sha256": "50a03406de37e3a813729e451f17390c50c7ff022461c92d6b0d51213392aefd",
-      "reader_lines": 104,
+      "source_sha256": "11b87c55b45259e4359360b3764f0f7f071ca5d173ef977bde6f06c6ffc27385",
+      "source_lines": 181,
+      "reader_sha256": "a51f32fbd8a7ac9a74b37d36aa9953aac35d6824547514c60f5d531e45f8f100",
+      "reader_lines": 178,
       "summary": "standalone reader metadata export"
     }
   ]

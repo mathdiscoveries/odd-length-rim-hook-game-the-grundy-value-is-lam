@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
+  name: "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight"
   description: "Fix an even integer t >= 2. Two players alternately remove from a Young diagram λ a rim hook (edge-connected skew shape containing no 2x2 square) whose length is odd and at most t + 1, or equal to t; under normal play, a player with no move loses. Let |λ| be the number of cells of λ and let w_t(λ) count the cells of λ whose hook length is divisible by t. This Lean 4 + Mathlib formalization proves unconditionally for every even t >= 2 and every Young diagram λ that a function g satisfies the Sprague-Grundy mex recursion everywhere if and only if g(λ) = (|λ| mod 2) + 2(w_t(λ) mod 2) (so the Sprague-Grundy function exists, is unique, and takes values in {0, 1, 2, 3}), that λ is a second-player win (P-position) if and only if |λ| and w_t(λ) are both even, and the t = 2 worked example on (2, 2). https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["91A46", "05A17", "05E10"]
 
 sources:
-  - title: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
+  - title: "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24732087"
@@ -61,7 +61,81 @@ sources:
     location: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981), Ch. 2, Sec. 2.7, pp. 75-87"
     relationship: background
     author_endorsement: not-contacted
-    note: "Section 2.7 (Lemma 2.7.13 and Statement 2.7.40) develops the abacus bead-slide correspondence for rim hooks and t-weight, proved directly from grid definitions in Bridge.lean."
+    note: "Section 2.7 (Lemma 2.7.13 and Statement 2.7.40) develops the abacus correspondence and t-weight. Bridge.lean proves the weight equality, maps each removal to a slide and constructs a removal for each slide."
+  - title: "Über zwei Abarten von Nim"
+    authors:
+      - "R. Sprague"
+    id: "Zbl 0017.14602"
+    type: paper
+    location: "Tohoku Mathematical Journal, First Series 43 (1937), 351–354"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sprague (1937) treats four distinct heap sizes in Section 1 and credits Kowalewski with the variant."
+  - title: "The theory of a class of games on a sequence of squares, in terms of the advancing operation in a special group"
+    authors:
+      - "C. P. Welter"
+    id: "doi:10.1016/S1385-7258(54)50028-4"
+    type: paper
+    location: "Indagationes Mathematicae (Proceedings) 57 (1954), 194–200"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bibliographic record only. The unrestricted coin rule was checked in Kahane and Fraenkel (1987), Section 2."
+  - title: "Properties of k-Welter's game"
+    authors:
+      - "N. Duvdevani"
+      - "A. S. Fraenkel"
+    id: "doi:10.1016/0012-365X(89)90320-8"
+    type: paper
+    location: "Discrete Mathematics 76 (1989), 197–221"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "For three coins, Theorem 3 gives a winning strategy for every positive bound and Theorem 5 computes values for bounds of the form 2^m − 2 with m ≥ 2."
+  - title: "The game Max-Welter"
+    authors:
+      - "Nhan Bao Ho"
+    id: "arXiv:1202.4075"
+    type: paper
+    location: "https://arxiv.org/abs/1202.4075"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract only. Max-Welter restricts play to the rightmost coin."
+  - title: "A base-p Sprague–Grundy type theorem for p-calm subtraction games: Welter's game and representations of generalized symmetric groups"
+    authors:
+      - "Yuki Irie"
+    id: "arXiv:1912.12573"
+    type: paper
+    location: "https://arxiv.org/abs/1912.12573v3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorems 3.9 and 3.13 concern p-saturations of disjunctive sums, including sums of Welter’s games. They do not impose the length set S_t."
+  - title: "Multiple Hook Removing Game Whose Starting Position is a Rectangular Young Diagram with the Unimodal Numbering"
+    authors:
+      - "Tomoaki Abuku"
+      - "Masato Tada"
+    id: "arXiv:2112.12963"
+    type: paper
+    location: "https://arxiv.org/abs/2112.12963"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract only. The multiple hook game starts from a rectangular diagram with unimodal numbering."
+  - title: "Game positions of Multiple Hook Removing Game"
+    authors:
+      - "Yuki Motegi"
+    id: "arXiv:2112.14200"
+    type: paper
+    location: "https://arxiv.org/abs/2112.14200"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract only. Motegi characterizes positions of the multiple hook game."
+  - title: "On the linearity of the periods of subtraction games"
+    authors:
+      - "S. Zhang"
+    id: "doi:10.1016/j.tcs.2023.114350"
+    type: paper
+    location: "Theoretical Computer Science 985 (2024), 114350"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sections 2 and 5 give single-heap sequences used for the row comparisons with and without the longest odd move."
 
 related_formalizations: []
 

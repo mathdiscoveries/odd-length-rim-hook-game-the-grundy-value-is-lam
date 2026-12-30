@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Odd-length rim-hook game: the Grundy value is |λ| mod 2 plus twice the parity of the t-weight"
+title: "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
