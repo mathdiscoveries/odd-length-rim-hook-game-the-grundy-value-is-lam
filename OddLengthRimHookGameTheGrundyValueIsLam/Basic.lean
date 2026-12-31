@@ -23,7 +23,7 @@ with the same names and statements, on top of
   existence of the parity-preserving and parity-flipping odd moves
   (Lemmas P and F).
 
-Proof outline. Write `f μ = |μ| % 2 + 2 * (w μ % 2)`.
+Proof outline, for even `t ≥ 2`. Write `f μ = |μ| % 2 + 2 * (w μ % 2)`.
 1. Every move changes `f`: an odd move flips `|μ| % 2`; a move of length
    `t` keeps `|μ| % 2` (`t` even) and lowers `w` by exactly one.
 2. Every smaller value is reached: `0 < w` gives a move of length `t`;
@@ -122,8 +122,8 @@ theorem exists_isMove_of_bead {t : ℕ} (ht : 2 ≤ t) (μ : YoungDiagram) (x h 
   · rw [← hb]
     exact tWeight_eq_wt t _ ν ((colLen_zero_le_of_le hr.1.le).trans hNμ)
 
-/-- A move of length `t` exists when the weight is positive; it keeps the
-parity of the size and lowers the weight by one. -/
+/-- For `t ≥ 2`, positive weight gives a move decreasing the size by `t` and the
+weight by one. It preserves the parity of the size exactly when `t` is even. -/
 theorem exists_isMove_t {t : ℕ} (ht : 2 ≤ t) (μ : YoungDiagram)
     (hw : 0 < tWeight t μ) :
     ∃ ν : YoungDiagram, IsMove t μ ν ∧ ν.card + t = μ.card ∧
@@ -137,7 +137,8 @@ theorem exists_isMove_t {t : ℕ} (ht : 2 ≤ t) (μ : YoungDiagram)
   rw [hwν]
   exact Bead.wt_move_t t (by omega) _ x hx hxt hg
 
-/-- If `|μ|` is odd, an odd move keeping the parity of the weight exists. -/
+/-- For even `t ≥ 2`, if `|μ|` is odd, an odd move keeping the parity of the
+weight exists. -/
 theorem exists_isMove_pres {t : ℕ} (ht : 2 ≤ t) (hte : Even t)
     (μ : YoungDiagram) (hodd : μ.card % 2 = 1) :
     ∃ ν : YoungDiagram, IsMove t μ ν ∧ ν.card % 2 ≠ μ.card % 2 ∧
@@ -163,8 +164,8 @@ theorem exists_isMove_pres {t : ℕ} (ht : 2 ≤ t) (hte : Even t)
     omega
   · rw [hwν, hw, tWeight_eq_wt t (beadCount t μ) μ hNμ]
 
-/-- If the weight is odd, an odd move changing the parity of the weight
-exists. -/
+/-- For even `t ≥ 2`, if the weight is odd, an odd move changing the parity of
+the weight exists. -/
 theorem exists_isMove_flip {t : ℕ} (ht : 2 ≤ t) (hte : Even t)
     (μ : YoungDiagram) (hodd : tWeight t μ % 2 = 1) :
     ∃ ν : YoungDiagram, IsMove t μ ν ∧ ν.card % 2 ≠ μ.card % 2 ∧
@@ -281,7 +282,9 @@ theorem isSpragueGrundyFunction_iff_eq_grundyFormula (t : ℕ) (ht : 2 ≤ t)
 
 /-! ## P- and N-positions -/
 
-/-- The least closed pair satisfies the normal-play equations. -/
+/-- Forward halves of the normal-play equations for the least closed pair: every
+move from a P-position leads to an N-position, and some move from an N-position
+leads to a P-position. -/
 theorem isPPosition_and_isNPosition_unfold (t : ℕ) :
     (∀ μ, IsPPosition t μ → ∀ ν, IsMove t μ ν → IsNPosition t ν) ∧
       (∀ μ, IsNPosition t μ → ∃ ν, IsMove t μ ν ∧ IsPPosition t ν) := by
@@ -443,8 +446,11 @@ theorem example_two_two (μ ν₁ ν₂ : YoungDiagram) (hμ : μ.rowLens = [2, 
 
 /-! ## Selected sanity examples
 
-Concrete equalities about the production definitions, shown in Box 1 of the
-paper as examples only (not proofs of a global identity). -/
+Concrete equalities about the production definitions, as examples only (not
+proofs of a global identity). The hook and weight equalities occur in
+Proposition 3 of the paper, and its Box 1 checks the formula value on `(2, 2)`.
+The three equalities are listed together in Table 1 of the verification dossier
+to Draft 5 of the paper. -/
 
 /-- The corner cell `(0, 0)` of `(2, 2)` has hook length `3`. -/
 theorem hookLength_two_two_corner :

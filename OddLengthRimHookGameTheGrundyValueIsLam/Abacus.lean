@@ -16,10 +16,11 @@ three existence lemmas that drive the Sprague–Grundy computation:
 
 * `wt_move_t`: a move of length `t` lowers `wt` by exactly one;
 * `exists_tmove`: if `wt t X > 0` some move of length `t` exists;
-* `exists_pres_move` (Lemma P): if `t ∣ |X|` and the partition size is odd,
-  some odd move of length `1` or `t + 1` keeps the parity of `wt`;
-* `exists_flip_move` (Lemma F): if `wt` is odd, some odd move of length
-  at most `t + 1` changes the parity of `wt`.
+* `exists_pres_move` (Lemma P): for even `t ≥ 2`, if `t ∣ |X|` and the size of
+  the partition encoded by `X` is odd, some odd move of length at most `t + 1`
+  keeps the parity of `wt` (the proof uses the lengths `1` and `t + 1`);
+* `exists_flip_move` (Lemma F): for even `t ≥ 2`, if `wt` is odd, some odd move
+  of length at most `t + 1` changes the parity of `wt`.
 
 Generated and checked by AI systems.
 -/
@@ -429,7 +430,7 @@ lemma not_dvd_of_odd {t h : ℕ} (hte : Even t) (hh : Odd h) : ¬ t ∣ h :=
   fun hd => (Nat.not_even_iff_odd.2 hh)
     (even_iff_two_dvd.2 (dvd_trans (even_iff_two_dvd.1 hte) hd))
 
-/-- **Lemma P.** If `t` is even, `t ∣ |X|` and the partition encoded by `X`
+/-- **Lemma P.** If `t ≥ 2` is even, `t ∣ |X|` and the partition encoded by `X`
 has odd size (`Σ X - |X|(|X|-1)/2` odd), some odd move of length at most
 `t + 1` keeps the parity of `wt t`. -/
 theorem exists_pres_move (t : ℕ) (ht : 2 ≤ t) (hte : Even t) (X : Finset ℕ)
@@ -440,7 +441,8 @@ theorem exists_pres_move (t : ℕ) (ht : 2 ≤ t) (hte : Even t) (X : Finset ℕ
   have ht0 : 0 < t := by omega
   by_contra hne
   push Not at hne
-  -- No parity-preserving move: charge-changing steps are inclusions.
+  -- No parity-preserving move: steps that change the parity of the charge are
+  -- inclusions.
   have hsub : ∀ h : ℕ, Odd h → h ≤ t + 1 → ∀ i : ℤ,
       ¬ (2 : ℤ) ∣ chg t X i - chg t X (i - h) →
         ∀ a, bd X (a * t + i) → bd X (a * t + (i - h)) := by
@@ -755,7 +757,7 @@ lemma invW_eq {t : ℕ} (ht : 0 < t) (X : Finset ℕ) (i : ℤ) (M : ℕ)
       Int.toNat_natCast]
     exact ⟨rfl, rfl⟩
 
-/-- **Lemma F.** If `t` is even and `wt t X` is odd, some odd move of length
+/-- **Lemma F.** If `t ≥ 2` is even and `wt t X` is odd, some odd move of length
 at most `t + 1` changes the parity of `wt t`. -/
 theorem exists_flip_move (t : ℕ) (ht : 2 ≤ t) (hte : Even t) (X : Finset ℕ)
     (hw : wt t X % 2 = 1) :

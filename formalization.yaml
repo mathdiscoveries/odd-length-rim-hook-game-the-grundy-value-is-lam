@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight"
+  name: "Grundy values in the odd-length rim-hook game"
   description: "Fix an even integer t >= 2. Two players alternately remove from a Young diagram λ a rim hook (edge-connected skew shape containing no 2x2 square) whose length is odd and at most t + 1, or equal to t; under normal play, a player with no move loses. Let |λ| be the number of cells of λ and let w_t(λ) count the cells of λ whose hook length is divisible by t. This Lean 4 + Mathlib formalization proves unconditionally for every even t >= 2 and every Young diagram λ that a function g satisfies the Sprague-Grundy mex recursion everywhere if and only if g(λ) = (|λ| mod 2) + 2(w_t(λ) mod 2) (so the Sprague-Grundy function exists, is unique, and takes values in {0, 1, 2, 3}), that λ is a second-player win (P-position) if and only if |λ| and w_t(λ) are both even, and the t = 2 worked example on (2, 2). https://mathdiscoveries.org/results/odd-length-rim-hook-game-the-grundy-value-is-lam"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["91A46", "05A17", "05E10"]
 
 sources:
-  - title: "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight"
+  - title: "Grundy values in the odd-length rim-hook game"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24732087"
@@ -42,7 +42,7 @@ sources:
     location: "Journal of Algebraic Combinatorics 48 (2018), 247-287"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text read. Relates base-p digits of Welter's game and p-saturations to hook-length divisibility counts on Young diagrams."
+    note: "Full text read. Relates base-p digits of Welter's game and p-saturations to hook-length divisibility counts on Young diagrams. Also arXiv:1604.07214."
   - title: "Combinatorial Game Theory"
     authors:
       - "Aaron N. Siegel"
@@ -56,12 +56,12 @@ sources:
     authors:
       - "Gordon James"
       - "Adalbert Kerber"
-    id: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981)"
+    id: "doi:10.1017/CBO9781107340732"
     type: book
-    location: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981), Ch. 2, Sec. 2.7, pp. 75-87"
-    relationship: background
+    location: "Encyclopedia of Mathematics and its Applications 16, Addison-Wesley (1981), Ch. 2, Sec. 2.7, pp. 75-87; read in the Cambridge University Press reissue, https://doi.org/10.1017/CBO9781107340732"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Section 2.7 (Lemma 2.7.13 and Statement 2.7.40) develops the abacus correspondence and t-weight. Bridge.lean proves the weight equality, maps each removal to a slide and constructs a removal for each slide."
+    note: "Section 2.7 develops the abacus and the t-weight, and our proof uses this method. Lemma 2.7.13 matches the removal of a rim hook of length h with lowering a beta-number by h to a free place. isBeadMove_of_isRimHookRemoval and exists_isRimHookRemoval_of_bead (Bridge.lean) adapt it to rim hooks defined by grid connectivity: each removal is a bead move of the same length, and each bead move down into a gap comes from a removal. Statement 2.7.40 equates the number of rim t-hooks removed down to the t-core with the number of hook lengths divisible by t. We take the second number as w_t. tWeight_eq_wt (Bridge.lean) proves that it equals the number of bead-gap pairs at distance divisible by t, and wt_move_t (Abacus.lean) that a bead move of length t >= 1 lowers that number by one."
   - title: "Über zwei Abarten von Nim"
     authors:
       - "R. Sprague"
@@ -87,9 +87,9 @@ sources:
     id: "doi:10.1016/0012-365X(89)90320-8"
     type: paper
     location: "Discrete Mathematics 76 (1989), 197–221"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "For three coins, Theorem 3 gives a winning strategy for every positive bound and Theorem 5 computes values for bounds of the form 2^m − 2 with m ≥ 2."
+    note: "For three coins, Theorem 3 gives a winning strategy for every positive bound. At bound 3 this is our game at t = 2 on diagrams with at most three rows, so isPPosition_iff (Corollary 2) independently proves which of these positions are second-player wins. Theorem 5 computes values for three coins and bounds of the form 2^m − 2 with m ≥ 2. These bounds do not include 3, and our theorems do not cover them."
   - title: "The game Max-Welter"
     authors:
       - "Nhan Bao Ho"
@@ -129,13 +129,13 @@ sources:
     note: "Abstract only. Motegi characterizes positions of the multiple hook game."
   - title: "On the linearity of the periods of subtraction games"
     authors:
-      - "S. Zhang"
+      - "Shenxing Zhang"
     id: "doi:10.1016/j.tcs.2023.114350"
     type: paper
     location: "Theoretical Computer Science 985 (2024), 114350"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Sections 2 and 5 give single-heap sequences used for the row comparisons with and without the longest odd move."
+    note: "Example 2.4 and Proposition 2.5(4) together give the Grundy values of one heap for the moves {1, t, t + 1} at every even t >= 2. At t = 2 this set is S_2 and the heap game is our game on diagrams with at most one row, so isSpragueGrundyFunction_iff_eq_grundyFormula (Theorem 1) independently proves these values, which are Example 2.4(2) with c = 3. For even t >= 4 the set is smaller than S_t and the games differ, although the values of a heap of n equal those that Theorem 1 gives for a row of n cells. The proof of Theorem 1.4(1) in Section 5 gives the values for the odd moves up to t - 1 together with t, a set without t + 1 that our theorems do not cover. The numbers are those of the author's version of July 30, 2025. The companion paper cites this work beside its proposition on single rows, which is not formalized in this package."
 
 related_formalizations: []
 

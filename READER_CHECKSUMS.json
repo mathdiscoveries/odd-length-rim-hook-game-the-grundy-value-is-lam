@@ -1,14 +1,313 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "ecfa1da524bf6331ebb6eeb57bb6acbfb6015d5a929f92815c6a9b389d20e91f",
-      "source_lines": 52,
-      "reader_sha256": "b8500f47e42f3bd2a51db78d1daebb90480f7e0b4667df9651eb7d5474d532e8",
-      "reader_lines": 67,
+      "source_sha256": "157f57983f2b9f673d4eb9cbfe64bea5f92acd4309cceaffb07405ef7f65a58b",
+      "source_lines": 72,
+      "reader_sha256": "ca1f27c01c9fc38dfd8e042c073a2055d2557e1f376f7e1a64b4fc2250f70815",
+      "reader_lines": 92,
       "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OddLengthRimHookGameTheGrundyValueIsLam/Abacus.lean",
+      "source_sha256": "2e05872754b2c8d695bb47ca9a27012ab3e30d7c2311955959c499818482c71d",
+      "source_lines": 838,
+      "reader_sha256": "2e05872754b2c8d695bb47ca9a27012ab3e30d7c2311955959c499818482c71d",
+      "reader_lines": 838,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "75ccde5d9a60f50f8f85d97e790f6a7cc65be78503776abea1b3ba006a007d3d",
+      "dossier_code_sha256": "978559570b12c734072e9fb06e0cb2831f8fb96adea692cc411a41c2cee91559",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "mod_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "mod_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "mod_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OddLengthRimHookGameTheGrundyValueIsLam/Basic.lean",
+      "source_sha256": "a461c00b815eb8f5a0c3d9967bfabb662bbc9ac36165bfc2f249f89224add33b",
+      "source_lines": 472,
+      "reader_sha256": "a461c00b815eb8f5a0c3d9967bfabb662bbc9ac36165bfc2f249f89224add33b",
+      "reader_lines": 472,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d6d7474cee081bed69e16c117a00a17eafd9411ff1da9d057d53da3ccbe28133",
+      "dossier_code_sha256": "2ccb46e27c750a70e353e6e101bbbb5b08b6325102994de4cfa27c779e08c0a4",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "mod_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "mod_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity-packet.json",
@@ -20,33 +319,33 @@
     },
     {
       "path": "OddLengthRimHookGameTheGrundyValueIsLam/fidelity.json",
-      "source_sha256": "5927bbaf9252a3aa5587001cc9f23ef558004c23c48e265a09002648ed1b03de",
-      "source_lines": 145,
-      "reader_sha256": "4b9b66058460f4d326d3bda9cc270d12b734d9920aefbad02ac8ab6d9c3584ee",
-      "reader_lines": 100,
+      "source_sha256": "53f4bdde8e193c4ce8ab30791d040c5a3c81634ed9d3062f829f49947c3f0250",
+      "source_lines": 77,
+      "reader_sha256": "bc0f18b9cd670f56ff2e1ecdf34dabbe1e95878d790165cd9f52c9a77d5f9b5e",
+      "reader_lines": 59,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "OddLengthRimHookGameTheGrundyValueIsLam/receipt.json",
-      "source_sha256": "3ef5ff643bc7099165be166cc8d35e8a61cfe1541eafc465aecd4cee7034cf73",
-      "source_lines": 1607,
-      "reader_sha256": "e85dac47b8c2c43df0bf5df9296b58e52f155996c327f8148a08cf6470d038b8",
-      "reader_lines": 1587,
+      "source_sha256": "bf689cf6f97178298e3c6ff85e9c8dbc0b9234b7c3d1ebb386b7d8ffe98b96e6",
+      "source_lines": 1838,
+      "reader_sha256": "2f15ce6bd7c92755bea80d14ea3d010c1e4d67642cfd1fdcbbc19378b986a970",
+      "reader_lines": 1637,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "86b40471a006ec19a225f0e9f1acc8e71b20f660e77122bcde6c138ad3373496",
+      "source_sha256": "f956dbfa24d3ecd629a886191fa7148e08a7dc5428a85ba3f592125ed4ed31cc",
       "source_lines": 33,
-      "reader_sha256": "155ddd6cbf6dad33a779edfa6bba071b0b7398315cd142508e115f23d6e6c18a",
+      "reader_sha256": "1f5d9ea940551286810fefffc4e50da0cc1a6a0a82a0a1b8ad0d66d0f5d2edf8",
       "reader_lines": 35,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "11b87c55b45259e4359360b3764f0f7f071ca5d173ef977bde6f06c6ffc27385",
+      "source_sha256": "f805e1e8d25d111919133cdadf472de2c12ca6e1a2a0194d916f5cbf9cea6c15",
       "source_lines": 181,
-      "reader_sha256": "a51f32fbd8a7ac9a74b37d36aa9953aac35d6824547514c60f5d531e45f8f100",
+      "reader_sha256": "72a200dd3793dc566ed57ed88ef699843ec5ad2c3e7d0a393409f95a958fc279",
       "reader_lines": 178,
       "summary": "standalone reader metadata export"
     }

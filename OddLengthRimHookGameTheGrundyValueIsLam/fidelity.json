@@ -1,100 +1,59 @@
 {
   "schema_version": 2,
-  "target": "OddLengthRimHookGameTheGrundyValueIsLam",
-  "spec_module": "Challenge",
-  "spec_sha256": "0edb59485be158d3108ea7903c7e35708f1a9d863130f4e14ff3166aef128c7c",
-  "sources_sha256": "399f716959967d830b2a3fa5348e23ce9c262cccfec26a8f23a6c29e5bcd2cc4",
-  "external_hypotheses": [],
-  "open_problems": [],
-  "footgun_signoffs": [
-    {
-      "kind": "modulo_operator",
-      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
-      "justification": "Both remainders act on natural cardinalities with positive literal divisor 2. Multiplication by 2 follows the weight remainder, and the sum has no further reduction.",
-      "disposition": "intentional"
-    }
-  ],
-  "definitions_audited": [
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMex",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsMove",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.gridGraph",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.hookLength",
-      "fidelity": "exact"
-    },
-    {
-      "name": "OddLengthRimHookGameTheGrundyValueIsLam.tWeight",
-      "fidelity": "exact"
-    }
-  ],
+  "discipline": "pure-math",
+  "sources_sha256": "b8c8f65b1632c909dcfb8f16c4f3c59364c1ce0e4c7d0ebaa3259a6bc472b99a",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 88,
+    "compared_theorems": 3,
+    "supporting": 85,
+    "note": "OddLengthRimHookGameTheGrundyValueIsLam/Verify.lean runs #print axioms on 88 declarations: the 3 library theorems that prove the statements compared in Challenge.lean and 85 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
-      "claim_id": "C1",
-      "informal_statement": "**Theorem 1 (main).** For every even `t >= 2`, a function `g` from partitions to `ℕ` satisfies the\nSprague–Grundy recursion `g(lam) = mex { g(nu) : lam -> nu a legal move }` for every `lam` if and only\nif `g(lam) = (|lam| mod 2) + 2 (w_t(lam) mod 2)` for every `lam`. In particular the Sprague–Grundy\nfunction exists, is unique, and equals this formula; its values lie in `{0, 1, 2, 3}`.",
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "**Theorem 1 (main).** For every even `t >= 2`, a function `g` from partitions to `ℕ` satisfies the Sprague–Grundy recursion `g(lam) = mex { g(nu) : lam -> nu a legal move }` for every `lam` if and only if `g(lam) = (|lam| mod 2) + 2 (w_t(lam) mod 2)` for every `lam`. In particular the Sprague–Grundy function exists, is unique, and equals this formula; its values lie in `{0, 1, 2, 3}`.",
       "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
       "lean_statement_sha256": "ee6ea763db90af272d4c6b6ba563cd394a433ec359415252172ac0869d45606a",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous"
-    },
-    {
-      "claim_id": "C2",
-      "informal_statement": "**Corollary 2 (second-player wins).** For every even `t >= 2`, `lam` is a P-position (the player to\nmove loses) if and only if `|lam|` is even and `w_t(lam)` is even.",
-      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous",
+      "justification": "OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula quantifies over every natural number t with 2 ≤ t and Even t and every function g : YoungDiagram → ℕ, and proves OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction t g ↔ g = OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula t. Every underlying notion matches sources/target.md verbatim: partitions are Mathlib YoungDiagram objects (including the empty diagram), moves are OddLengthRimHookGameTheGrundyValueIsLam.IsMove built from OddLengthRimHookGameTheGrundyValueIsLam.IsRimHookRemoval (strict inclusion, connectivity in OddLengthRimHookGameTheGrundyValueIsLam.gridGraph, and OddLengthRimHookGameTheGrundyValueIsLam.NoTwoByTwo) and OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength, hook lengths and t-weight are OddLengthRimHookGameTheGrundyValueIsLam.hookLength and OddLengthRimHookGameTheGrundyValueIsLam.tWeight, mex is OddLengthRimHookGameTheGrundyValueIsLam.IsMex, and OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula computes μ.card % 2 + 2 * (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ % 2). Function extensionality makes g = OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula t pointwise equality on every diagram; existence, uniqueness, and range in {0, 1, 2, 3} follow directly from the biconditional and the mod-2 formula (also recorded by OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_grundyFormula, OddLengthRimHookGameTheGrundyValueIsLam.eq_of_isSpragueGrundyFunction, OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_mod_two, and OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula_div_two). Outer binders are witnessed non-vacuous by OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula_nonvacuous."
+    },
+    {
+      "id": "C2",
       "is_main": true,
-      "role": "main",
+      "informal_statement": "**Corollary 2 (second-player wins).** For every even `t >= 2`, `lam` is a P-position (the player to move loses) if and only if `|lam|` is even and `w_t(lam)` is even.",
+      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff",
       "lean_statement_sha256": "c9df7cfe654b5df6f623e053fb11ff7d564ea98c5310c24929c6015001943269",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous"
-    },
-    {
-      "claim_id": "C3",
-      "informal_statement": "**Example 3 (`t = 2`, `S_2 = {1, 2, 3}`).** `(2, 2)` has hook lengths `3, 2, 2, 1`, so `|lam| = 4`,\n`w_2 = 2`; it is a P-position, `(2, 1)` and `(2)` are options of it, and the Sprague–Grundy values of\n`(2, 2)`, `(2, 1)`, `(2)` are `0, 1, 2`.",
-      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous",
+      "justification": "OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff quantifies over every natural number t with 2 ≤ t and Even t and every YoungDiagram μ, and proves OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition t μ ↔ Even μ.card ∧ Even (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ). OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition is defined directly from OddLengthRimHookGameTheGrundyValueIsLam.IsMove as the P-component of the least pair of predicates closed under the normal-play rules, matching sources/target.md independently of OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula; well-foundedness via OddLengthRimHookGameTheGrundyValueIsLam.card_lt_of_isMove yields the fixed-point characterizations OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_forall, OddLengthRimHookGameTheGrundyValueIsLam.isNPosition_iff_exists, and OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_eq_zero. Outer binders are witnessed non-vacuous by OddLengthRimHookGameTheGrundyValueIsLam.isPPosition_iff_nonvacuous."
+    },
+    {
+      "id": "C3",
       "is_main": false,
-      "role": "auxiliary",
+      "informal_statement": "**Example 3 (`t = 2`, `S_2 = {1, 2, 3}`).** `(2, 2)` has hook lengths `3, 2, 2, 1`, so `|lam| = 4`, `w_2 = 2`; it is a P-position, `(2, 1)` and `(2)` are options of it, and the Sprague–Grundy values of `(2, 2)`, `(2, 1)`, `(2)` are `0, 1, 2`.",
+      "lean_theorem": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two",
       "lean_statement_sha256": "76beaf20f5289c44345dcdf600a01245a5ba2f02a9da93da787643d35dc484fc",
-      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous"
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous",
+      "justification": "OddLengthRimHookGameTheGrundyValueIsLam.example_two_two quantifies over Young diagrams μ, ν₁, ν₂ with row-length lists [2, 2], [2, 1], and [2], and proves all four hook lengths of μ via OddLengthRimHookGameTheGrundyValueIsLam.hookLength (3, 2, 2, 1 at (0, 0), (0, 1), (1, 0), (1, 1)), μ.card = 4, OddLengthRimHookGameTheGrundyValueIsLam.tWeight 2 μ = 2, OddLengthRimHookGameTheGrundyValueIsLam.IsPPosition 2 μ, OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₁, OddLengthRimHookGameTheGrundyValueIsLam.IsMove 2 μ ν₂, and that every g satisfying OddLengthRimHookGameTheGrundyValueIsLam.IsSpragueGrundyFunction 2 g takes values 0, 1, and 2 on μ, ν₁, and ν₂. Existence of μ, ν₁, ν₂ is witnessed by OddLengthRimHookGameTheGrundyValueIsLam.example_two_two_nonvacuous (and uniqueness by OddLengthRimHookGameTheGrundyValueIsLam.eq_ofRowLens_of_rowLens_eq), existence and uniqueness of g at t = 2 follow from OddLengthRimHookGameTheGrundyValueIsLam.isSpragueGrundyFunction_iff_eq_grundyFormula, and the explicit identification of OddLengthRimHookGameTheGrundyValueIsLam.IsAllowedLength 2 with {1, 2, 3} is proved by OddLengthRimHookGameTheGrundyValueIsLam.isAllowedLength_two_iff in OddLengthRimHookGameTheGrundyValueIsLam/Sanity.lean."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0
+  "footgun_signoffs": [
+    {
+      "declaration": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula",
+      "kind": "modulo_operator",
+      "justification": "OddLengthRimHookGameTheGrundyValueIsLam.grundyFormula evaluates μ.card % 2 + 2 * (OddLengthRimHookGameTheGrundyValueIsLam.tWeight t μ % 2) on natural numbers with literal non-zero divisor 2, so there is no zero-modulus edge case and no signed-integer truncation ambiguity; each remainder lies in {0, 1} and matches the mathematical mod-2 parity."
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": []
 }

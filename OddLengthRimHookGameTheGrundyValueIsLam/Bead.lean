@@ -5,7 +5,19 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Int.CardIntervalMod
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Bead sets (Maya diagrams) and the weight `wt`

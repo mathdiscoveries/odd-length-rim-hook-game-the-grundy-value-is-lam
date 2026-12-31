@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Odd-length rim-hook game: the Grundy value is |lam| mod 2 plus twice the parity of the t-weight",
+  "title": "Grundy values in the odd-length rim-hook game",
   "description": "Lean 4 + Mathlib formalization (odd-length-rim-hook-game-the-grundy-value-is-lam; the proof library and Solution.lean have zero sorry, zero native_decide and standard axioms only; Challenge.lean holds the comparator statements). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -48,19 +48,44 @@
       "resource_type": "publication-book"
     },
     {
-      "identifier": "https://doi.org/10.1016/S1385-7258(54)50028-4",
+      "identifier": "10.1017/CBO9781107340732",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1016/S1385-7258(54)50028-4",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/0012-365X(89)90320-8",
+      "identifier": "10.1016/0012-365X(89)90320-8",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/j.tcs.2023.114350",
+      "identifier": "10.1016/j.tcs.2023.114350",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1202.4075",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.12573",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2112.12963",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2112.14200",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
